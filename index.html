@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Fahim 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(-45deg,#ff4d6d,#6c63ff,#00c9ff,#ffb347);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:380px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+h1{
+    font-size:32px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 25px yellow;}
+}
+
+h2{
+    margin:15px 0;
+    color:#ffe66d;
+}
+
+p{
+    line-height:1.8;
+}
+
+button{
+    margin-top:25px;
+    padding:13px 28px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4d6d;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#message{
+    display:none;
+    margin-top:20px;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<h2>Dear Fahim ❤️</h2>
+
+<p>
+Today is your special day.<br>
+May every dream come true,<br>
+May every smile stay forever.<br><br>
+
+Wishing you love, happiness and success.
+</p>
+
+<button onclick="start()">Open Your Gift 🎁</button>
+
+<div id="message">
+
+<h2>🎂 Happy Birthday Fahim 🎂</h2>
+
+<p>
+You are not just a friend,<br>
+You are a wonderful brother.<br><br>
+
+Stay happy...<br>
+Stay blessed...<br>
+Keep smiling forever ❤️
+</p>
+
+<br>
+
+<h3>From Hasib 💙</h3>
+
+</div>
+
+</div>
+
+<script>
+
+function start(){
+
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+
+c.style.background=
+`hsl(${Math.random()*360},100%,60%)`;
+
+c.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
